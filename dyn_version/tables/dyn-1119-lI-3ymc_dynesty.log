@@ -1,0 +1,225 @@
+2026-11-19 23:18:09 - INFO - =================================================================
+2026-11-19 23:18:09 - INFO - Dynesty Bayesian Visibility Modeling Execution Started
+2026-11-19 23:18:09 - INFO - =================================================================
+2026-11-19 23:18:09 - INFO - Run name: dyn-1119-lI-3ymc
+2026-11-19 23:18:09 - INFO - Fittype: resid_gauss3blob
+2026-11-19 23:18:09 - INFO - Random seed: 42
+2026-11-19 23:18:09 - INFO - nlive_init: 250, maxbatch: 5, dlogz_init: 0.100
+2026-11-19 23:18:09 - INFO - Prior card: prior_card.pc (model: resid_gauss3blob)
+2026-11-19 23:18:09 - INFO - Dimensions for resid_gauss3blob: 12
+2026-11-19 23:18:09 - INFO - Parameters for resid_gauss3blob: ['B1 LogFlux', 'B1 LogSigma', 'B1 Dist', 'B1 Angle', 'B2 LogFlux', 'B2 LogSigma', 'B2 Dist', 'B2 Angle', 'B3 LogFlux', 'B3 LogSigma', 'B3 Dist', 'B3 Angle']
+2026-11-19 23:18:09 - INFO - ==========Prior Ranges==========
+2026-11-19 23:18:09 - INFO - B1 LogFlux                     [-5.50, -3.00] log(Jy)
+2026-11-19 23:18:09 - INFO - B1 LogSigma                    [-1.30, -0.40] log(arcsec)
+2026-11-19 23:18:09 - INFO - B1 Dist                        [4.00, 10.00] arcsec
+2026-11-19 23:18:09 - INFO - B1 Angle                       [330.00, 360.00] degrees
+2026-11-19 23:18:09 - INFO - B2 LogFlux                     [-5.50, -3.00] log(Jy)
+2026-11-19 23:18:09 - INFO - B2 LogSigma                    [-1.30, -0.40] log(arcsec)
+2026-11-19 23:18:09 - INFO - B2 Dist                        [4.00, 10.00] arcsec
+2026-11-19 23:18:09 - INFO - B2 Angle                       [270.00, 330.00] degrees
+2026-11-19 23:18:09 - INFO - B3 LogFlux                     [-5.50, -3.00] log(Jy)
+2026-11-19 23:18:09 - INFO - B3 LogSigma                    [-1.30, -0.40] log(arcsec)
+2026-11-19 23:18:09 - INFO - B3 Dist                        [4.00, 10.00] arcsec
+2026-11-19 23:18:09 - INFO - B3 Angle                       [140.00, 165.00] degrees
+2026-11-19 23:18:09 - INFO - Periodic parameter indices: []
+2026-11-19 23:18:09 - INFO - Initializing Dynesty DynamicNestedSampler with dynesty.pool.Pool(16)...
+2026-11-20 18:21:33 - INFO - Sampling finished successfully. Results saved to ./output/dyn-1119-lI-3ymc_checkpoint.save
+2026-11-20 18:21:33 - INFO - Duration of the fitting run is 68604.4 seconds
+2026-11-20 18:21:33 - INFO - Duration of the fitting run is 0.8 days
+2026-11-20 18:21:33 - INFO - ==========Dynesty Diagnostics Summary==========
+2026-11-20 18:21:33 - INFO - average number of live points  : 573 
+2026-11-20 18:21:33 - INFO - number of iterations           : 17185 
+2026-11-20 18:21:33 - INFO - total number of function calls : 497414 
+2026-11-20 18:21:33 - INFO - overall sampling efficiency    : 3.21%
+2026-11-20 18:21:33 - INFO - function call/wall time        : 7.25 evals/sec
+2026-11-20 18:21:33 - INFO - ==========Dynesty Results Summary==========
+2026-11-20 18:21:33 - INFO - log evidence ln(Z)             : -15159909.916 +/- 0.202
+2026-11-20 18:21:33 - INFO - remaining dlogz                : 0.0000
+2026-11-20 18:21:33 - INFO - ==========Maximum Likelihood (ML) Parameter Estimates==========
+2026-11-20 18:21:33 - INFO - B1 LogFlux                     (ML) : -3.9957 log(Jy)
+2026-11-20 18:21:33 - INFO - B1 LogSigma                    (ML) : -1.2479 log(arcsec)
+2026-11-20 18:21:33 - INFO - B1 Dist                        (ML) : 5.6724 arcsec
+2026-11-20 18:21:33 - INFO - B1 Angle                       (ML) : 343.1847 degrees
+2026-11-20 18:21:33 - INFO - B2 LogFlux                     (ML) : -4.0064 log(Jy)
+2026-11-20 18:21:33 - INFO - B2 LogSigma                    (ML) : -1.2545 log(arcsec)
+2026-11-20 18:21:33 - INFO - B2 Dist                        (ML) : 4.6376 arcsec
+2026-11-20 18:21:33 - INFO - B2 Angle                       (ML) : 311.1124 degrees
+2026-11-20 18:21:33 - INFO - B3 LogFlux                     (ML) : -4.0314 log(Jy)
+2026-11-20 18:21:33 - INFO - B3 LogSigma                    (ML) : -1.2911 log(arcsec)
+2026-11-20 18:21:33 - INFO - B3 Dist                        (ML) : 5.6567 arcsec
+2026-11-20 18:21:33 - INFO - B3 Angle                       (ML) : 154.9417 degrees
+2026-11-20 18:21:33 - INFO - ==========Posterior Marginal Quantiles (16th, 50th, 84th)==========
+2026-11-20 18:21:33 - INFO - B1 LogFlux                     : -3.977  (+0.052 / -0.056) log(Jy)
+2026-11-20 18:21:33 - INFO - B1 LogSigma                    : -1.116  (+0.179 / -0.129) log(arcsec)
+2026-11-20 18:21:33 - INFO - B1 Dist                        : 5.668  (+0.039 / -0.038) arcsec
+2026-11-20 18:21:33 - INFO - B1 Angle                       : 343.525  (+0.481 / -0.394) degrees
+2026-11-20 18:21:33 - INFO - B2 LogFlux                     : -4.009  (+0.052 / -0.057) log(Jy)
+2026-11-20 18:21:33 - INFO - B2 LogSigma                    : -1.140  (+0.146 / -0.111) log(arcsec)
+2026-11-20 18:21:33 - INFO - B2 Dist                        : 4.666  (+0.044 / -0.043) arcsec
+2026-11-20 18:21:33 - INFO - B2 Angle                       : 311.211  (+0.465 / -0.480) degrees
+2026-11-20 18:21:33 - INFO - B3 LogFlux                     : -4.041  (+0.062 / -0.066) log(Jy)
+2026-11-20 18:21:33 - INFO - B3 LogSigma                    : -1.082  (+0.204 / -0.151) log(arcsec)
+2026-11-20 18:21:33 - INFO - B3 Dist                        : 5.649  (+0.050 / -0.055) arcsec
+2026-11-20 18:21:33 - INFO - B3 Angle                       : 154.875  (+0.540 / -0.540) degrees
+2026-11-20 18:24:40 - INFO - ==========Visualization Output==========
+2026-11-20 18:24:40 - INFO - Run name: dyn-1119-lI-3ymc
+2026-11-20 18:24:40 - INFO - Fittype: resid_gauss3blob
+2026-11-20 18:24:40 - INFO - CASA folder: casa_dir_freq_residi
+2026-11-20 18:24:40 - INFO - Output folder: ./output/
+2026-11-20 18:24:40 - INFO - Prior card: prior_card.pc
+2026-11-20 18:24:41 - INFO - Read in the results from the saved checkpoint file ./output/dyn-1119-lI-3ymc_checkpoint.save
+2026-11-20 18:24:41 - INFO - Dimensions for resid_gauss3blob: 12
+2026-11-20 18:24:41 - INFO - Parameters for resid_gauss3blob: ['B1 LogFlux', 'B1 LogSigma', 'B1 Dist', 'B1 Angle', 'B2 LogFlux', 'B2 LogSigma', 'B2 Dist', 'B2 Angle', 'B3 LogFlux', 'B3 LogSigma', 'B3 Dist', 'B3 Angle']
+2026-11-20 18:24:41 - INFO - Coherent Joint Best-Fit (Maximum Likelihood) Parameters: [ -3.99570792  -1.2478722    5.67243908 343.1847221   -4.00635575
+  -1.2544624    4.63761445 311.11244003  -4.03141002  -1.29108434
+   5.65667429 154.94167115]
+2026-11-20 18:24:41 - INFO - Marginal posterior medians and 68% credible intervals:
+2026-11-20 18:24:41 - INFO -   B1 LogFlux                : -3.9774 (+0.0516 / -0.0565) log(Jy)  -->  Flux = 0.1053 mJy
+2026-11-20 18:24:41 - INFO -   B1 LogSigma               : -1.1163 (+0.1788 / -0.1293) log(arcsec)  -->  Sigma = 0.0765", FWHM = 0.1802"
+2026-11-20 18:24:41 - INFO -   B1 Dist                   : 5.6683 (+0.0385 / -0.0380) arcsec
+2026-11-20 18:24:41 - INFO -   B1 Angle                  : Circular Mean = 343.5713 deg (circ std = 0.4755 deg) [360-deg circular]
+2026-11-20 18:24:41 - INFO -   B1 Angle                  : 343.5253 (+0.4808 / -0.3935) degrees
+2026-11-20 18:24:41 - INFO -   B2 LogFlux                : Circular Axial Mean = 175.9887 deg (circ std = 0.0561 deg) [180-deg axial]
+2026-11-20 18:24:41 - INFO -   B2 LogFlux                : -4.0086 (+0.0522 / -0.0568) log(Jy)  -->  Flux = 0.0981 mJy
+2026-11-20 18:24:41 - INFO -   B2 LogSigma               : -1.1396 (+0.1460 / -0.1112) log(arcsec)  -->  Sigma = 0.0725", FWHM = 0.1707"
+2026-11-20 18:24:41 - INFO -   B2 Dist                   : 4.6655 (+0.0441 / -0.0429) arcsec
+2026-11-20 18:24:41 - INFO -   B2 Angle                  : Circular Mean = 311.2035 deg (circ std = 0.4750 deg) [360-deg circular]
+2026-11-20 18:24:41 - INFO -   B2 Angle                  : 311.2114 (+0.4647 / -0.4801) degrees
+2026-11-20 18:24:41 - INFO -   B3 LogFlux                : -4.0412 (+0.0616 / -0.0655) log(Jy)  -->  Flux = 0.0910 mJy
+2026-11-20 18:24:41 - INFO -   B3 LogSigma               : -1.0818 (+0.2044 / -0.1513) log(arcsec)  -->  Sigma = 0.0828", FWHM = 0.1950"
+2026-11-20 18:24:41 - INFO -   B3 Dist                   : 5.6488 (+0.0503 / -0.0551) arcsec
+2026-11-20 18:24:41 - INFO -   B3 Angle                  : Circular Mean = 154.8813 deg (circ std = 0.5501 deg) [360-deg circular]
+2026-11-20 18:24:41 - INFO -   B3 Angle                  : 154.8752 (+0.5396 / -0.5400) degrees
+2026-11-20 18:24:41 - INFO - Plot File: ./output/dyn-1119-lI-3ymc_plots.pdf
+2026-11-20 18:24:44 - INFO - Successfully saved the summary plot...
+2026-11-20 18:24:44 - INFO - Total samples: 17185
+2026-11-20 18:24:44 - INFO - Non-zero weight samples: 17081
+2026-11-20 18:24:44 - INFO - Max weight / Sum weight: 0.0001
+2026-11-20 18:25:06 - INFO - Successfully saved the corner plot...
+2026-11-20 18:25:16 - INFO - Evaluating best-fit model visibilities via Galario...
+2026-11-20 18:25:18 - INFO - Successfully computed best fit model visibilities...
+2026-11-20 18:25:18 - INFO - Residual visibilities calculated...
+2026-11-20 18:25:18 - INFO - Visibility-domain XX fit: chi2 = 3.03e+07, dof = 14516068, reduced chi2 = 2.0854
+2026-11-20 18:25:18 - INFO - Generating visibility radial profile via uvplot...
+2026-11-20 18:25:38 - INFO - Successfully saved uvplot visibility diagnostics plot...
+2026-11-20 18:25:39 - INFO - Residual data put into .residual.ms
+2026-11-20 18:26:31 - INFO - CASA imaging and FITS export completed...
+2026-11-20 18:26:31 - WARNING - FITSFixedWarning: 'obsfix' made the change 'Set OBSGEO-L to   -67.754929 from OBSGEO-[XYZ].
+Set OBSGEO-B to   -23.022886 from OBSGEO-[XYZ].
+Set OBSGEO-H to     5053.796 from OBSGEO-[XYZ]'.
+2026-11-20 18:26:31 - INFO - WCS Keywords
+
+Number of WCS axes: 2
+CTYPE : 'RA---SIN'  'DEC--SIN'  
+CRVAL : 160.990554  11.703611  
+CRPIX : 2049.0  2049.0  
+PC1_1 PC1_2  : 1.0  0.0  
+PC2_1 PC2_2  : 0.0  1.0  
+CDELT : -1.181198074075e-05  1.181198074075e-05  
+NAXIS : 4096  4096
+2026-11-20 18:26:31 - WARNING - FITSFixedWarning: 'obsfix' made the change 'Set OBSGEO-L to   -67.754929 from OBSGEO-[XYZ].
+Set OBSGEO-B to   -23.022886 from OBSGEO-[XYZ].
+Set OBSGEO-H to     5053.796 from OBSGEO-[XYZ]'.
+2026-11-20 18:26:31 - INFO - WCS Keywords
+
+Number of WCS axes: 2
+CTYPE : 'RA---SIN'  'DEC--SIN'  
+CRVAL : 160.990554  11.703611  
+CRPIX : 2049.0  2049.0  
+PC1_1 PC1_2  : 1.0  0.0  
+PC2_1 PC2_2  : 0.0  1.0  
+CDELT : -1.181198074075e-05  1.181198074075e-05  
+NAXIS : 4096  4096
+2026-11-20 18:26:31 - INFO - Beam Parameters: BMAJ=0.84692823886872, BMIN=0.68591558933244, BPA=24.57078742981
+2026-11-20 18:26:31 - INFO - Parameters for model grid: (847, 0.0425231306667)
+2026-11-20 18:26:31 - INFO - Successfully computed intrinsic model for plotting...
+2026-11-20 18:26:31 - INFO - Convolved intrinsic model with restoring beam...
+2026-11-20 18:26:31 - INFO - Fittype: resid_gauss3blob
+2026-11-20 18:26:31 - INFO - Dynesty Coords: [[160.99078068  11.70533246]
+ [160.99006503  11.70487297]
+ [160.9908972   11.7021957 ]]
+2026-11-20 18:26:41 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:41 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:41 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:41 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:41 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:41 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:41 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:41 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:41 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:41 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:41 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:41 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:47 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:47 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:47 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:47 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:47 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:47 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:48 - INFO - Saved the blob position-prior overlay page...
+2026-11-20 18:26:49 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:49 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:49 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:49 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:49 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:49 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:49 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:49 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:49 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:49 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:49 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:49 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:49 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:49 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:49 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:49 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:49 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:49 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:49 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:49 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:49 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:56 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:56 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:56 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:56 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:57 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:57 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:57 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:57 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:57 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:57 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:57 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:57 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:57 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:57 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:57 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:57 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:57 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:57 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:57 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:57 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:26:57 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:27:00 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:27:00 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:27:00 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:27:00 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:27:00 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:27:00 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:27:00 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:27:00 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:27:00 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:27:00 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:27:00 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:27:00 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:27:00 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:27:00 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:27:00 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:27:00 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:27:00 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:27:00 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:27:00 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:27:00 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:27:00 - INFO - Fontsize 0.00 < 1.0 pt not allowed by FreeType. Setting fontsize = 1 pt
+2026-11-20 18:27:02 - INFO - Rendering summary table page to PDF...
+2026-11-20 18:28:36 - INFO - Successfully saved final summary table page to PDF...
+2026-11-20 18:28:38 - INFO - Post-processing and figure generation finished successfully!

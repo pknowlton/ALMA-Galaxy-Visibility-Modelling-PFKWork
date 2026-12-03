@@ -666,7 +666,8 @@ def main():
     logging.info("Marginal posterior medians and 68% credible intervals:")
     for i in range(ndim):
         label_lower = labels[i].lower()
-        if 'posangle' in label_lower or (i == 4):
+        # Disk position angle is identified by its label (not by index: in resid models index 4 is a blob LogFlux)
+        if 'posangle' in label_lower or label_lower.strip() == 'pa':
             c_mean, c_std = circular_mean_and_dispersion(res.samples[:, i], weights, period=180.0)
             logging.info(f"  {labels[i]:<25} : Circular Axial Mean = {c_mean:.4f} deg (circ std = {c_std:.4f} deg) [180-deg axial]")
         elif 'ang' in label_lower:
