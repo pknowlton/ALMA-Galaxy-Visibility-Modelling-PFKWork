@@ -83,7 +83,7 @@ def gaussring_prof(peak_ring, sigma_ring, rad_ring, radius, dxy):
     """
     return 10**peak_ring * np.exp((-1/2)*((radius-rad_ring)/sigma_ring)**2) * (dxy**2)
 
-def gaussring_nonuni_prof(peak_ring, theta, off_ring, sigma_ring, rad_ring, radius, dxy):
+def gaussring_nonuni_prof(peak_ring, amp_frac, theta, off_ring, sigma_ring, rad_ring, radius, dxy):
     r"""
     Computes the 2D surface brightness of a non-uniform Gaussian ring with m=2 azimuthal modulation.
 
@@ -123,7 +123,7 @@ def gaussring_nonuni_prof(peak_ring, theta, off_ring, sigma_ring, rad_ring, radi
     numpy.ndarray
         2D array of flux or intensity values for the non-uniform ring component.
     """
-    azimuthal_factor = 1.0 + np.cos(2.0 * (theta - off_ring))
+    azimuthal_factor = 1.0 + (amp_frac*np.cos(2.0 * (theta - off_ring)))
     radial_profile = np.exp((-0.5) * ((radius - rad_ring) / sigma_ring)**2)
     return (10.0**peak_ring) * azimuthal_factor * radial_profile * (dxy**2)
 

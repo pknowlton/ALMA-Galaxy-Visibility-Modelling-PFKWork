@@ -1,4 +1,4 @@
-model: twod_gauss5blob
+model: twod_gauss6blob
 [6.417, 9.417], # 0: Ring Peak brightness [log10(Jy/sr)] -> converted to LogFlux [-3.0, 0.0] Jy
 [0.05, 4.0],    # 1: Ring Gaussian width sigma [arcsec]  -> converted to LogSigma [-1.301, 0.602]
 [3.0, 10.0],    # 2: Ring center radius [arcsec]
