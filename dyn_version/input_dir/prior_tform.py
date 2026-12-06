@@ -205,8 +205,8 @@ def compile_simgauss_block(simgauss_priors):
 def compile_priors(user_priors, spec):
     """
     Compiles a full card table for the model `spec`.
-    Layout: [ring block][Prof. Offset if non-uniform][blob 1][blob 2]... (see model_defs.py).
-    The Prof. Offset row is unchanged.
+    Layout: [ring block][Prof. Offset, Amp Frac if non-uniform][blob 1][blob 2]... (see model_defs.py).
+    The Prof. Offset and Amp Frac rows are unchanged.
     """
     if spec.geometry == 'free':
         return compile_simgauss_block(user_priors)

@@ -373,6 +373,9 @@ def build_summary_rows(res, pars_bf, weights, fittype, user, ranges):
         q_off = get_quantiles(res.samples[:, 7])
         add_table_row("Prof. Offset", "degrees", ranges[7, 0], ranges[7, 1],
                       pars_bf[7], q_off)
+        q_amp = get_quantiles(res.samples[:, 8])
+        add_table_row("Amp Frac", "", ranges[8, 0], ranges[8, 1],
+                      pars_bf[8], q_amp)
 
     if spec.geometry == 'free':
         # simgauss: one blob followed by its free geometry (Dist, Angle, PA, Offset RA, Offset Dec)

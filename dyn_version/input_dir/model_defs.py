@@ -5,9 +5,10 @@ Every fittype is built from the same few pieces:
 
     [ ring block ]  +  [ blob 1 ]  +  [ blob 2 ] ...  (+ optional free geometry)
 
-* Ring block (7 parameters, 8 if non-uniform):
+* Ring block (7 parameters, 9 if non-uniform):
       Ring LogFlux, Ring LogSigma, Ring Rad, Inc, PA, Offset RA, Offset Dec
-      (+ Prof. Offset for the non-uniform m=2 ring)
+      (+ Prof. Offset and Amp Frac for the non-uniform m=2 ring: the angle of the
+      brightness peaks, and the modulation amplitude between 0 (uniform) and 1)
 * Each blob (4 parameters):
       LogFlux, LogSigma, Dist, Angle
 * Geometry (position angle PA, centroid offsets dRA, dDec) comes from one of:
@@ -46,13 +47,15 @@ FIXED_RING_INC_DEG = 56.4047
 RING_LABELS = ["Ring LogFlux", "Ring LogSigma", "Ring Rad", "Inc", "PA", "Offset RA", "Offset Dec"]
 RING_UNITS = ["log(Jy)", "log(arcsec)", "arcsec", "degrees", "degrees", "arcsec", "arcsec"]
 
-NONUNI_LABEL = "Prof. Offset"
-NONUNI_UNIT = "degrees"
+# Extra ring parameters of the non-uniform ring, placed right after the 7 ring parameters
+NONUNI_LABELS = ["Prof. Offset", "Amp Frac"]
+NONUNI_UNITS = ["degrees", ""]
 
 BLOB_PARAM_NAMES = ["LogFlux", "LogSigma", "Dist", "Angle"]
 BLOB_UNITS = ["log(Jy)", "log(arcsec)", "arcsec", "degrees"]
 
 N_RING_PARAMS = 7
+N_NONUNI_PARAMS = len(NONUNI_LABELS)
 N_BLOB_PARAMS = 4
 N_GEOMETRY_PARAMS = 3
 
@@ -78,7 +81,7 @@ class ModelSpec:
     def n_ring_params(self):
         if not self.has_ring:
             return 0
-        return N_RING_PARAMS + (1 if self.is_nonuni else 0)
+        return N_RING_PARAMS + (N_NONUNI_PARAMS if self.is_nonuni else 0)
 
     @property
     def blob_start(self):
@@ -110,7 +113,7 @@ class ModelSpec:
     # ---- things the other modules need -------------------------------------
     @property
     def periodic_dims(self):
-        """Parameter indices that wrap around (disk PA, and non-uniform ring offset)."""
+        """Parameter indices that wrap around (disk PA, and non-uniform ring offset; Amp Frac does not wrap)."""
         dims = []
         if self.has_ring:
             dims.append(4)
@@ -135,8 +138,8 @@ class ModelSpec:
             labels += RING_LABELS
             units += RING_UNITS
         if self.is_nonuni:
-            labels.append(NONUNI_LABEL)
-            units.append(NONUNI_UNIT)
+            labels += NONUNI_LABELS
+            units += NONUNI_UNITS
         for k in range(self.n_blobs):
             labels += ["%s %s" % (self.blob_name(k), p) for p in BLOB_PARAM_NAMES]
             units += BLOB_UNITS

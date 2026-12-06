@@ -88,12 +88,13 @@ def gaussring_nonuni_prof(peak_ring, amp_frac, theta, off_ring, sigma_ring, rad_
     Computes the 2D surface brightness of a non-uniform Gaussian ring with m=2 azimuthal modulation.
 
     The azimuthal surface brightness is modeled as:
-        $I(r, \theta) = 10^{\text{peak\_ring}} \cdot \left[1 + \cos\left(2 (\theta - \phi_{\text{off}})\right)\right] \cdot \exp\left( -\frac{1}{2} \left(\frac{r - r_{\text{ring}}}{\sigma_{\text{ring}}}\right)^2 \right) \cdot \text{dxy}^2$
+        $I(r, \theta) = 10^{\text{peak\_ring}} \cdot \left[1 + A \cos\left(2 (\theta - \phi_{\text{off}})\right)\right] \cdot \exp\left( -\frac{1}{2} \left(\frac{r - r_{\text{ring}}}{\sigma_{\text{ring}}}\right)^2 \right) \cdot \text{dxy}^2$
 
-    This formulation keeps the surface brightness non-negative everywhere ($I \ge 0$), creates two
-    symmetric azimuthal peaks separated by 180 degrees at $\theta = \phi_{\text{off}}$ and $\theta = \phi_{\text{off}} + \pi$,
-    and exactly preserves the integrated ring flux:
-        $\int_0^{2\pi} [1 + \cos(2(\theta - \phi_{\text{off}}))] \, d\theta = 2\pi$
+    where $A$ is `amp_frac`. For $0 \le A \le 1$ the surface brightness is non-negative everywhere ($I \ge 0$).
+    The modulation creates two symmetric azimuthal peaks separated by 180 degrees at
+    $\theta = \phi_{\text{off}}$ and $\theta = \phi_{\text{off}} + \pi$; $A = 0$ is the uniform ring and
+    $A = 1$ takes the brightness to zero at the minima. The integrated ring flux does not depend on $A$:
+        $\int_0^{2\pi} [1 + A \cos(2(\theta - \phi_{\text{off}}))] \, d\theta = 2\pi$
     Consequently, `ring_flux_to_peak(log_flux, sigma_rad, rad_rad, inc_rad)` remains mathematically
     exact for converting total integrated flux (in Jy) to `peak_ring` (log10 Jy/sr).
 
@@ -101,7 +102,9 @@ def gaussring_nonuni_prof(peak_ring, amp_frac, theta, off_ring, sigma_ring, rad_
     ----------
     peak_ring : float
         Base-10 logarithm of the mean azimuthal peak surface brightness in Jy/sr (i.e. $\log_{10}(I_0)$).
-        Peak surface brightness along the ring reaches $2 \cdot 10^{\text{peak\_ring}}$.
+        Peak surface brightness along the ring reaches $(1 + A) \cdot 10^{\text{peak\_ring}}$.
+    amp_frac : float
+        Amplitude $A$ of the m=2 azimuthal modulation, dimensionless, between 0 (uniform ring) and 1.
     theta : numpy.ndarray
         2D grid of azimuthal angles on the deprojected disk plane in **radians**, measured East of North.
     off_ring : float
@@ -209,7 +212,8 @@ def _split_pars(spec, pars):
     Returns
     -------
     ring : dict or None
-        {'log_flux', 'log_sigma', 'rad', 'inc', 'offset'} ('offset' is None for a uniform ring)
+        {'log_flux', 'log_sigma', 'rad', 'inc', 'offset', 'amp_frac'}
+        ('offset' and 'amp_frac' are None for a uniform ring)
     blobs : list of dict
         One {'log_flux', 'log_sigma', 'dist', 'ang'} per blob.
     geometry : tuple
@@ -225,6 +229,7 @@ def _split_pars(spec, pars):
         ring = {
             'log_flux': pars[0], 'log_sigma': pars[1], 'rad': pars[2], 'inc': pars[3],
             'offset': pars[7] if spec.is_nonuni else None,
+            'amp_frac': pars[8] if spec.is_nonuni else None,
         }
 
     blobs = []
@@ -240,7 +245,7 @@ def _build_sky_image(ring, blobs, pa, dra, ddec, nxy, dxy, version):
     Builds the 2D model image: ring (if any) + blobs, added in that order.
 
     `ring` and `blobs` hold the values listed below, already converted:
-        ring  : peak, offset (rad or None), sigma, rad, inc (rad)
+        ring  : peak, offset (rad or None), amp_frac (or None), sigma, rad, inc (rad)
         blobs : peak, sigma, dist, ang (rad)
 
     Lengths (sigma, rad, dist, dra, ddec, dxy) are in **radians** for version in
@@ -280,7 +285,7 @@ def _build_sky_image(ring, blobs, pa, dra, ddec, nxy, dxy, version):
         else:
             # Azimuthal angle in the disk plane (East of North)
             theta_vec = np.arctan2(xinc, y)
-            image = gaussring_nonuni_prof(ring['peak'], theta_vec, ring['offset'], ring['sigma'], ring['rad'], radius_vec, pix)
+            image = gaussring_nonuni_prof(ring['peak'], ring['amp_frac'], theta_vec, ring['offset'], ring['sigma'], ring['rad'], radius_vec, pix)
 
     for b in blobs:
         # Calculate Cartesian offsets (East: xdot > 0, North: ydot > 0)
@@ -337,6 +342,7 @@ def evaluate_model(spec, pars, args, vis_data, version):
         ring = {
             'peak': ring_flux_to_peak(ring_p['log_flux'], sigma_rad, rad_rad, inc_rad),
             'offset': None if ring_p['offset'] is None else ring_p['offset'] * deg,
+            'amp_frac': ring_p['amp_frac'],  # dimensionless, no unit conversion
             'sigma': to_len(sigma_arcsec),
             'rad': to_len(ring_p['rad']),
             'inc': inc_rad,

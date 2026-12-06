@@ -162,11 +162,13 @@ All models are defined in `dyn_version/input_dir/model_defs.py`. Ring models sha
 | `fittype` | Parameters | Description |
 | :--- | :---: | :--- |
 | `twod_gaussring` | 7 | Inclined Gaussian ring. |
-| `twod_gaussring_nonuni` | 8 | Gaussian ring with an m=2 azimuthal brightness variation (adds its offset angle). |
+| `twod_nonuni` | 9 | Gaussian ring with an m=2 azimuthal brightness variation (adds its offset angle and amplitude fraction, 0 to 1). |
 | `twod_gauss1blob` | 11 | Gaussian ring + 1 Gaussian blob. |
+| `twod_gauss1blob_nonuni` | 13 | Non-uniform ring + 1 Gaussian blob. |
 | `twod_gauss2blob` | 15 | Gaussian ring + 2 Gaussian blobs. |
+| `twod_gauss2blob_nonuni` | 17 | Non-uniform ring + 2 Gaussian blobs. |
 | `twod_gauss3blob` | 19 | Gaussian ring + 3 Gaussian blobs. |
-| `twod_gauss3blob_nonuni` | 20 | Non-uniform ring + 3 Gaussian blobs. |
+| `twod_gauss3blob_nonuni` | 21 | Non-uniform ring + 3 Gaussian blobs. |
 | `resid_gauss1blob` | 4 | 1 blob fitted to a residual map; disk PA and centre fixed to the `twod_gauss3blob` best fit. |
 | `resid_gauss3blob` | 12 | 3 blobs fitted to a residual map; disk PA and centre fixed as above. |
 | `simgauss` | 7 | Single Gaussian blob with free PA and centre, for tests on simulated data. |

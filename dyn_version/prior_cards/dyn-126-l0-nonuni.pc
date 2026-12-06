@@ -8,18 +8,19 @@ model: twod_gauss3blob_nonuni
 [-4.0, 4.0],    # 5: Centroid RA offset dRA [arcsec]
 [-4.0, 4.0],    # 6: Centroid Dec offset dDec [arcsec]
 [0.0, 180.0],   # 7: Profile Azimuthal Offset [deg] (East of North in disk frame, 180 deg periodicity for m=2 mode)
+[0.0, 1.0],     # 8: Profile Amplitude Fraction (dimensionless; 0 = uniform ring, 1 = brightness falls to zero at the minima)
 # Blob 1: North clump (YMC 6 complex, disk angle ~348 deg)
-[6.030, 8.530], # 8:  Blob 1 Peak [log10(Jy/sr)]   -> converted to LogFlux [-5.5, -3.0]
-[0.05, 0.4],    # 9:  Blob 1 Width sigma [arcsec]  -> converted to LogSigma [-1.301, -0.398]
-[4.0, 10.0],    # 10: Blob 1 Radial Dist [arcsec]  (sampled uniformly in area on disk)
-[330.0, 390.0], # 11: Blob 1 Angle [deg] (East of North, CCW)
+[6.030, 8.530], # 9:  Blob 1 Peak [log10(Jy/sr)]   -> converted to LogFlux [-5.5, -3.0]
+[0.05, 0.4],    # 10: Blob 1 Width sigma [arcsec]  -> converted to LogSigma [-1.301, -0.398]
+[4.0, 10.0],    # 11: Blob 1 Radial Dist [arcsec]  (sampled uniformly in area on disk)
+[330.0, 390.0], # 12: Blob 1 Angle [deg] (East of North, CCW)
 # Blob 2: South-West clump (YMC 17/18 complex, disk angle ~182-185 deg)
-[6.030, 8.530], # 12: Blob 2 Peak [log10(Jy/sr)]   -> converted to LogFlux [-5.5, -3.0]
-[0.05, 0.4],    # 13: Blob 2 Width sigma [arcsec]  -> converted to LogSigma [-1.301, -0.398]
-[4.0, 10.0],    # 14: Blob 2 Radial Dist [arcsec]  (sampled uniformly in area on disk)
-[177.0, 205.0], # 15: Blob 2 Angle [deg] (East of North, CCW)
+[6.030, 8.530], # 13: Blob 2 Peak [log10(Jy/sr)]   -> converted to LogFlux [-5.5, -3.0]
+[0.05, 0.4],    # 14: Blob 2 Width sigma [arcsec]  -> converted to LogSigma [-1.301, -0.398]
+[4.0, 10.0],    # 15: Blob 2 Radial Dist [arcsec]  (sampled uniformly in area on disk)
+[177.0, 205.0], # 16: Blob 2 Angle [deg] (East of North, CCW)
 # Blob 3: South-East clump (YMC 15 complex, disk angle ~171 deg)
-[6.030, 8.530], # 16: Blob 3 Peak [log10(Jy/sr)]   -> converted to LogFlux [-5.5, -3.0]
-[0.05, 0.4],    # 17: Blob 3 Width sigma [arcsec]  -> converted to LogSigma [-1.301, -0.398]
-[4.0, 10.0],    # 18: Blob 3 Radial Dist [arcsec]  (sampled uniformly in area on disk)
-[155.0, 177.0]  # 19: Blob 3 Angle [deg] (East of North, CCW)
+[6.030, 8.530], # 17: Blob 3 Peak [log10(Jy/sr)]   -> converted to LogFlux [-5.5, -3.0]
+[0.05, 0.4],    # 18: Blob 3 Width sigma [arcsec]  -> converted to LogSigma [-1.301, -0.398]
+[4.0, 10.0],    # 19: Blob 3 Radial Dist [arcsec]  (sampled uniformly in area on disk)
+[155.0, 177.0]  # 20: Blob 3 Angle [deg] (East of North, CCW)
