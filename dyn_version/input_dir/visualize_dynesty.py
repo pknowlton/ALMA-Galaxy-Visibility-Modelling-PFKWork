@@ -752,6 +752,9 @@ def main():
     # Compute Fourier grid dimensions
     nxy, dxy = get_image_size(u_datx, v_datx, verbose=True)
     dxy_arcsec = dxy * 206265.0
+    logging.info(f'nxy: {nxy} pixels')
+    logging.info(f'dxy: {dxy} radians')
+    logging.info(f'dxy: {dxy_arcsec} arcsecs')
     args_vis = (nxy, dxy)
     vis_x_dat = (u_datx, v_datx, Re_datx, Im_datx, w_datx)
 

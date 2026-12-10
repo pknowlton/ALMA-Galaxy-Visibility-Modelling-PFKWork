@@ -107,6 +107,10 @@ def initialize_data(data_file):
 
     # Calculate optimal image size and pixel scale from baseline extrema
     nx, dx = get_image_size(u, v)
+    logging.info(f'nx: {nx} pixels')
+    logging.info(f'dx: {dx} radians')
+    dx_arcsec = dx * 206265.0
+    logging.info(f'dx: {dx_arcsec} arcsecs')
 
     args = (nx, dx)
     vis_data = (u, v, re, im, w)
