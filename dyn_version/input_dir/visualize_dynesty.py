@@ -49,7 +49,7 @@ import argparse
 from dynesty import DynamicNestedSampler
 from dynesty import utils as dyfunc
 from dynesty import plotting as dyplot
-from model_prof import model_prof, model_addon
+from model_prof import model_prof, model_addon, IMAGE_NXY
 from model_defs import get_spec
 from radec_calc import dynest_radec, make_model_wcs, PHASE_CENTER_RA, PHASE_CENTER_DEC
 import prior_tform as pt_stream
@@ -750,7 +750,8 @@ def main():
     vis_daty = np.array(Re_daty + 1j * Im_daty, dtype=np.complex256)
 
     # Compute Fourier grid dimensions
-    nxy, dxy = get_image_size(u_datx, v_datx, verbose=True)
+    _, dxy = get_image_size(u_datx, v_datx, verbose=True)
+    nxy = IMAGE_NXY
     dxy_arcsec = dxy * 206265.0
     logging.info(f'nxy: {nxy} pixels')
     logging.info(f'dxy: {dxy} radians')
@@ -861,7 +862,8 @@ def main():
         niter=10000,
         interactive=False,
         threshold='5.52e-5 Jy',
-        mask='circle[[2048pix,2052pix],400pix]'
+        # Clean mask: 17 arcsec radius, centre offset 0.17 arcsec in y (set in arcsec so it is independent of pixel size)
+        mask=f'circle[[{nxy // 2}pix,{nxy // 2 + round(0.17 / dxy_arcsec)}pix],{round(17.0 / dxy_arcsec)}pix]'
     )
 
     # Image residual visibilities: use niter=0 for pristine dirty residual diagnostic

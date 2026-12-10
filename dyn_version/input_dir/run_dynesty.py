@@ -57,7 +57,7 @@ from dynesty import utils as dyfunc
 from dynesty import DynamicNestedSampler
 
 from galario.double import get_image_size
-from model_prof import model_prof, model_addon
+from model_prof import model_prof, model_addon, IMAGE_NXY
 from model_defs import get_spec
 import prior_tform
 
@@ -105,8 +105,9 @@ def initialize_data(data_file):
         # Assumes external export script provided (u, v) in units of wavelength (u_lambda, v_lambda)
         u, v, re, im, w = raw_data[:5]
 
-    # Calculate optimal image size and pixel scale from baseline extrema
-    nx, dx = get_image_size(u, v)
+    # Pixel scale from baseline extrema; the number of pixels is fixed (IMAGE_NXY) to limit memory
+    _, dx = get_image_size(u, v)
+    nx = IMAGE_NXY
     logging.info(f'nx: {nx} pixels')
     logging.info(f'dx: {dx} radians')
     dx_arcsec = dx * 206265.0

@@ -26,6 +26,10 @@ import logging
 from galario.double import deg, arcsec, chi2Image, sampleImage
 from model_defs import get_spec
 
+# Pixels per image side, shared by the fit (run_dynesty.py) and the plots (visualize_dynesty.py).
+# The pixel size still comes from Galario's get_image_size, so this sets the field of view.
+IMAGE_NXY = 4096
+
 # Module-level coordinate meshgrid cache to avoid heavy allocations across workers
 _GRID_CACHE = {}
 
